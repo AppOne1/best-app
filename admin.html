@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https://fonts.googleapis.com https://fonts.gstatic.com https://www.gstatic.com https://firestore.googleapis.com https://*.firebaseio.com;">
+<title>Best App — پنل مدیریت</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=sahel:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--font:'sahel',sans-serif;--blue:#3b82f6;--blue-d:#1d4ed8;--blue-l:#60a5fa;--yellow:#facc15;--yellow-w:#f59e0b;--red:#ef4444;--green:#22c55e;--purple:#a855f7;--orange:#f97316;--cyan:#06b6d4;--pink:#ec4899;--r:14px;--rs:10px;--tr:.3s ease}
+[data-theme="dark"]{--bg:#0a1628;--bg2:#0d1d35;--bg3:#12243f;--bg4:#173054;--bg5:#1c3a68;--t1:#eef0f6;--t2:#8899b3;--t3:#4a6080;--bd:rgba(59,130,246,.12);--bd-h:rgba(250,204,21,.3);--sh:0 4px 24px rgba(0,0,0,.4);--ov:rgba(0,0,0,.7);--glass:rgba(10,22,40,.92)}
+[data-theme="light"]{--bg:#eef3fc;--bg2:#e0e8f8;--bg3:#ffffff;--bg4:#f0f5fd;--bg5:#dce6f6;--t1:#111318;--t2:#4a5568;--t3:#8899b3;--bd:rgba(59,130,246,.14);--bd-h:rgba(250,204,21,.4);--sh:0 4px 20px rgba(0,0,0,.06);--ov:rgba(0,0,0,.4);--glass:rgba(238,243,252,.94)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font);background:var(--bg);color:var(--t1);line-height:1.7;transition:all var(--tr);overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--blue);border-radius:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 20px;font-family:var(--font);font-size:.86rem;font-weight:600;border-radius:var(--rs);border:none;cursor:pointer;transition:all var(--tr);white-space:nowrap}
+.btn--p{background:linear-gradient(135deg,var(--yellow),var(--yellow-w));color:#111;box-shadow:0 4px 16px rgba(250,204,21,.25)}.btn--p:hover{transform:translateY(-1px)}
+.btn--b{background:linear-gradient(135deg,var(--blue),var(--blue-d));color:#fff}.btn--s{background:var(--bg4);color:var(--t1);border:1px solid var(--bd)}.btn--s:hover{border-color:var(--bd-h)}
+.btn--g{background:linear-gradient(135deg,var(--green),#16a34a);color:#fff}.btn--d{background:rgba(239,68,68,.15);color:var(--red)}.btn--d:hover{background:var(--red);color:#fff}
+.btn--sm{padding:7px 14px;font-size:.8rem}.btn--full{width:100%}
+.badge{display:inline-flex;padding:3px 10px;border-radius:50px;font-size:.72rem;font-weight:600}
+.badge--free{background:rgba(34,197,94,.12);color:var(--green)}.badge--paid{background:rgba(59,130,246,.12);color:var(--blue-l)}.badge--active{background:rgba(34,197,94,.12);color:var(--green)}.badge--inactive{background:rgba(239,68,68,.12);color:var(--red)}.badge--feat{background:rgba(168,85,247,.12);color:var(--purple)}
+.form-g{margin-bottom:14px}.form-l{display:block;font-size:.8rem;font-weight:600;color:var(--yellow-w);margin-bottom:5px}
+.form-i,.form-sl,.form-ta{width:100%;padding:10px 12px;font-family:var(--font);font-size:.88rem;background:var(--bg4);border:1px solid var(--bd);border-radius:var(--rs);color:var(--t1);outline:none;transition:all var(--tr)}
+.form-i:focus,.form-sl:focus,.form-ta:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(250,204,21,.1)}
+.form-i::placeholder,.form-ta::placeholder{color:var(--t3)}.form-ta{resize:vertical;min-height:70px}
+.form-sl{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23f59e0b' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px center;padding-left:30px}
+.form-cb{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.88rem}.form-cb input{width:18px;height:18px;accent-color:var(--yellow)}
+.theme-toggle{width:44px;height:24px;background:var(--bg4);border:1px solid var(--bd);border-radius:50px;cursor:pointer;position:relative;transition:all var(--tr);flex-shrink:0}
+.theme-toggle::after{content:'';position:absolute;top:3px;right:3px;width:16px;height:16px;background:var(--yellow);border-radius:50%;transition:all var(--tr)}
+[data-theme="light"] .theme-toggle::after{right:auto;left:3px;background:var(--blue)}
+
+/* LOGIN */
+.login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;padding:24px}
+.login-page::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(59,130,246,.1),transparent 50%),radial-gradient(ellipse at 70% 20%,rgba(250,204,21,.08),transparent 40%)}
+.login-box{position:relative;z-index:1;width:100%;max-width:400px;padding:36px;background:var(--bg3);border:1px solid var(--yellow);border-radius:18px;box-shadow:0 8px 40px rgba(250,204,21,.1);animation:fadeUp .5s ease}
+.login-logo{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:24px}
+.login-logo i{width:44px;height:44px;background:linear-gradient(135deg,var(--blue),var(--yellow));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:900;color:#fff;font-style:normal}
+.login-logo b{font-size:1.2rem;background:linear-gradient(135deg,var(--blue-l),var(--yellow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* LAYOUT */
+.adm{display:none;min-height:100vh}.adm.show{display:flex}
+.sb{width:260px;background:var(--bg2);border-left:2px solid var(--bd);position:fixed;top:0;right:0;bottom:0;z-index:100;display:flex;flex-direction:column;overflow-y:auto;transition:all var(--tr)}
+.sb-h{padding:16px 18px;border-bottom:2px solid var(--bd);display:flex;align-items:center;gap:10px}
+.sb-h i{width:36px;height:36px;background:linear-gradient(135deg,var(--blue),var(--yellow));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:.9rem;font-style:normal;flex-shrink:0}
+.sb-h span{font-weight:800;font-size:.95rem;color:var(--yellow-w)}.sb-h small{display:block;font-size:.66rem;color:var(--t3);font-weight:400}
+.sb-nav{flex:1;padding:10px 8px}
+.sb-sec{font-size:.68rem;font-weight:700;color:var(--yellow-w);text-transform:uppercase;letter-spacing:.1em;padding:10px 12px 4px;margin-top:6px}
+.sb-link{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;font-family:var(--font);font-size:.86rem;font-weight:500;color:var(--t2);background:none;border:none;border-radius:var(--rs);cursor:pointer;transition:all var(--tr);text-align:right;margin-bottom:2px}
+.sb-link:hover{background:var(--bg3);color:var(--t1)}.sb-link.on{background:rgba(250,204,21,.12);color:var(--yellow);border-right:3px solid var(--yellow)}
+.sb-link .cnt{margin-right:auto;background:var(--bg4);padding:1px 7px;border-radius:50px;font-size:.7rem;color:var(--blue-l)}
+.sb-foot{padding:12px;border-top:2px solid var(--bd)}
+.sb-user{display:flex;align-items:center;gap:10px;padding:10px;background:var(--bg3);border-radius:var(--rs);border:1px solid var(--bd)}
+.sb-av{width:34px;height:34px;background:linear-gradient(135deg,var(--yellow),var(--yellow-w));border-radius:8px;display:flex;align-items:center;justify-content:center;color:#111;font-weight:700;font-size:.82rem;flex-shrink:0}
+.sb-ov{display:none;position:fixed;inset:0;background:var(--ov);z-index:99}.sb-ov.open{display:block}
+
+.main{flex:1;margin-right:260px;transition:margin var(--tr)}
+.hdr{position:sticky;top:0;z-index:50;height:56px;background:var(--glass);backdrop-filter:blur(16px);border-bottom:2px solid var(--bd);padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.hdr-r{display:flex;align-items:center;gap:12px}.hdr-l{display:flex;align-items:center;gap:10px}
+.hdr-t{font-size:1rem;font-weight:700;color:var(--yellow-w)}
+.menu-btn{display:none;width:34px;height:34px;align-items:center;justify-content:center;background:var(--bg4);border:1px solid var(--bd);border-radius:var(--rs);cursor:pointer;color:var(--t1)}
+.cnt{padding:24px}
+
+/* STATS */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.stat-c{background:var(--bg3);border:1px solid var(--bd);border-radius:var(--r);padding:20px;transition:all var(--tr);border-top:3px solid var(--yellow)}.stat-c:hover{border-color:var(--bd-h);box-shadow:var(--sh)}
+.stat-i{font-size:1.5rem;margin-bottom:8px}.stat-v{font-size:1.5rem;font-weight:800;color:var(--yellow)}.stat-l{font-size:.82rem;color:var(--t2)}
+
+/* DASH GRID */
+.d-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.card{background:var(--bg3);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden}
+.card-h{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--bd);background:var(--bg4)}.card-t{font-size:.92rem;font-weight:700;color:var(--yellow-w)}
+.card-b{padding:10px 18px}
+.top-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd)}.top-item:last-child{border:none}
+.top-r{width:26px;height:26px;background:var(--bg5);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;color:var(--yellow);flex-shrink:0}
+.top-n{font-size:.88rem;font-weight:600}.top-p{font-size:.75rem;color:var(--t3)}
+
+/* PAGE */
+.pg-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px}
+.pg-h-t{font-size:1.15rem;font-weight:800;color:var(--yellow-w)}
+
+/* TABLE */
+.t-wrap{background:var(--bg3);border:1px solid var(--bd);border-radius:var(--r);overflow-x:auto}
+.t{width:100%;border-collapse:collapse}
+.t th{text-align:right;padding:12px 14px;font-size:.74rem;font-weight:700;color:var(--yellow-w);text-transform:uppercase;background:var(--bg4);border-bottom:2px solid var(--bd);white-space:nowrap}
+.t td{padding:12px 14px;font-size:.86rem;border-bottom:1px solid var(--bd);vertical-align:middle;white-space:nowrap}
+.t tr:last-child td{border:none}.t tr:hover td{background:rgba(250,204,21,.03)}
+.td-p{display:flex;align-items:center;gap:10px}
+.td-ico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;background:rgba(59,130,246,.12)}
+.td-act{display:flex;gap:5px}.td-date{font-size:.78rem;color:var(--blue-l)}.td-price{font-weight:700;color:var(--yellow);direction:ltr;text-align:left}
+
+/* CATS */
+.cat-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.cat-c{background:var(--bg3);border:1px solid var(--bd);border-radius:var(--r);padding:20px;text-align:center;transition:all var(--tr)}.cat-c:hover{border-color:var(--bd-h)}
+.cat-ci{width:46px;height:46px;margin:0 auto 10px;background:rgba(250,204,21,.12);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.cat-cn{font-weight:700;margin-bottom:3px}.cat-cc{font-size:.78rem;color:var(--t3);margin-bottom:12px}
+
+/* SETTINGS */
+.set-g{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.set-c{background:var(--bg3);border:1px solid var(--bd);border-radius:var(--r);padding:22px;border-top:3px solid var(--blue)}
+.set-t{font-size:.95rem;font-weight:700;margin-bottom:16px;color:var(--yellow-w);display:flex;align-items:center;gap:8px}
+
+/* FILTERS */
+.fils{display:flex;gap:8px;flex-wrap:wrap}
+.fil{padding:6px 16px;font-family:var(--font);font-size:.82rem;font-weight:500;color:var(--t2);background:var(--bg3);border:1px solid var(--bd);border-radius:50px;cursor:pointer;transition:all var(--tr)}
+.fil:hover,.fil.on{color:var(--yellow);border-color:var(--yellow);background:rgba(250,204,21,.1)}
+
+/* EMOJI */
+.emoji-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.emoji-btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--bg4);border:1px solid var(--bd);border-radius:8px;font-size:1.2rem;cursor:pointer;transition:all var(--tr)}
+.emoji-btn:hover,.emoji-btn.on{border-color:var(--yellow);background:rgba(250,204,21,.15);transform:scale(1.1)}
+
+/* EMPTY */
+.empty{text-align:center;padding:50px 20px}.empty-i{font-size:3rem;opacity:.3;margin-bottom:10px}.empty-t{font-size:1rem;font-weight:600;color:var(--t2)}
+
+/* MODAL */
+.m-ov{position:fixed;inset:0;z-index:1000;background:var(--ov);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+.m-ov.open{display:flex;animation:fadeIn .2s ease}
+.modal{width:100%;max-width:600px;max-height:92vh;overflow-y:auto;background:var(--bg3);border:2px solid var(--yellow);border-radius:16px;box-shadow:0 12px 60px rgba(250,204,21,.15);animation:modalIn .3s ease}
+.m-h{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:2px solid var(--bd);background:var(--bg4)}.m-t{font-size:1rem;font-weight:700;color:var(--yellow-w)}
+.m-x{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:7px;background:none;border:none;color:var(--t3);cursor:pointer;font-size:1.2rem;transition:all var(--tr)}.m-x:hover{background:var(--bg5);color:var(--yellow)}
+.m-b{padding:20px}.m-f{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:2px solid var(--bd);background:var(--bg4)}
+
+/* TOAST */
+.tw{position:fixed;top:16px;left:16px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.tst{padding:12px 18px;border-radius:var(--rs);font-size:.88rem;font-weight:500;box-shadow:var(--sh);animation:tstIn .3s ease,tstOut .3s ease 2.9s forwards;min-width:200px;border-left:4px solid}
+.tst--ok{background:rgba(34,197,94,.15);color:var(--green);border-color:var(--green)}.tst--err{background:rgba(239,68,68,.15);color:var(--red);border-color:var(--red)}.tst--info{background:rgba(59,130,246,.15);color:var(--blue-l);border-color:var(--blue)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes modalIn{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes tstIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
+@keyframes tstOut{from{opacity:1}to{opacity:0;transform:translateX(-16px)}}
+
+@media(max-width:1024px){.stat-row{grid-template-columns:repeat(2,1fr)}.d-grid{grid-template-columns:1fr}.set-g{grid-template-columns:1fr}}
+@media(max-width:768px){.sb{transform:translateX(100%);width:260px}.sb.open{transform:translateX(0);box-shadow:-4px 0 24px rgba(0,0,0,.4)}.main{margin-right:0}.menu-btn{display:flex}.cnt{padding:16px}.stat-row{grid-template-columns:1fr 1fr}.pg-h{flex-direction:column;align-items:flex-start}}
+@media(max-width:480px){.stat-row{grid-template-columns:1fr}.cat-g{grid-template-columns:1fr}}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+<script src="firebase-manager.js"></script>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-page" id="loginPage">
+<div class="login-box">
+  <div class="login-logo"><i>B</i><b>Best App</b></div>
+  <h2 style="text-align:center;font-size:1.1rem;font-weight:700;margin-bottom:4px">ورود به پنل مدیریت</h2>
+  <p style="text-align:center;font-size:.85rem;color:var(--t2);margin-bottom:24px">رمز عبور را وارد کنید</p>
+  <form id="loginForm" autocomplete="off">
+    <div class="form-g">
+      <label class="form-l">رمز عبور</label>
+      <input type="password" class="form-i" id="loginPass" placeholder="رمز عبور" autocomplete="off">
+      <div style="font-size:.76rem;color:var(--red);margin-top:4px;display:none" id="loginErr">رمز اشتباه</div>
+    </div>
+    <button type="submit" class="btn btn--p btn--full" id="loginBtn">ورود</button>
+    <p style="text-align:center;font-size:.78rem;color:var(--t3);margin-top:12px">پیش‌فرض: <b style="color:var(--yellow)">admin123</b></p>
+  </form>
+</div>
+</div>
+
+<!-- ADMIN -->
+<div class="adm" id="adminPanel">
+<div class="sb-ov" id="sbOv"></div>
+<aside class="sb" id="sidebar">
+  <div class="sb-h"><i>B</i><span>Best App<small>پنل مدیریت v3.0</small></span></div>
+  <nav class="sb-nav">
+    <div class="sb-sec">📊 منوی اصلی</div>
+    <button class="sb-link on" data-p="dash" onclick="goTo('dash')">📊 داشبورد</button>
+    <button class="sb-link" data-p="prods" onclick="goTo('prods')">📦 نرم‌افزارها <span class="cnt" id="prodCnt">۰</span></button>
+    <button class="sb-link" data-p="cats" onclick="goTo('cats')">🏷️ دسته‌بندی‌ها</button>
+    <div class="sb-sec">📝 محتوا</div>
+    <button class="sb-link" data-p="notifs" onclick="goTo('notifs')">🔔 اعلان‌ها <span class="cnt" id="notifCnt">۰</span></button>
+    <button class="sb-link" data-p="blog" onclick="goTo('blog')">📝 بلاگ</button>
+    <button class="sb-link" data-p="users" onclick="goTo('users')">👥 کاربران <span class="cnt" id="userCnt">۰</span></button>
+    <div class="sb-sec">⚙️ تنظیمات</div>
+    <button class="sb-link" data-p="market" onclick="goTo('market')">📈 بازار لحظه‌ای</button>
+    <button class="sb-link" data-p="sets" onclick="goTo('sets')">⚙️ تنظیمات سایت</button>
+  </nav>
+  <div class="sb-foot"><div class="sb-user"><div class="sb-av">A</div><div><div style="font-size:.85rem;font-weight:600">مدیر سایت</div><div style="font-size:.68rem;color:var(--t3)">ادمین</div></div></div></div>
+</aside>
+
+<div class="main">
+  <header class="hdr">
+    <div class="hdr-r"><button class="menu-btn" id="menuBtn" onclick="document.getElementById('sidebar').classList.toggle('open');document.getElementById('sbOv').classList.toggle('open')">☰</button><h1 class="hdr-t" id="pageTitle">داشبورد</h1></div>
+    <div class="hdr-l"><div class="theme-toggle" onclick="toggleTheme()"></div><button class="btn btn--s btn--sm" onclick="logout()">خروج</button></div>
+  </header>
+  <div class="cnt">
+
+    <!-- DASHBOARD -->
+    <div class="pg" id="pg-dash">
+      <div class="stat-row">
+        <div class="stat-c"><div class="stat-i">📦</div><div class="stat-v" id="sTotal">۰</div><div class="stat-l">کل نرم‌افزارها</div></div>
+        <div class="stat-c"><div class="stat-i">🎁</div><div class="stat-v" id="sFree">۰</div><div class="stat-l">رایگان</div></div>
+        <div class="stat-c"><div class="stat-i">💎</div><div class="stat-v" id="sPaid">۰</div><div class="stat-l">پولی</div></div>
+        <div class="stat-c"><div class="stat-i">👥</div><div class="stat-v" id="sUsers">۰</div><div class="stat-l">کاربران</div></div>
+      </div>
+      <div class="d-grid">
+        <div class="card"><div class="card-h"><h3 class="card-t">محصولات اخیر</h3></div><div class="card-b" id="recentList"><div class="empty" style="padding:20px"><div class="empty-i">📦</div><div class="empty-t">هنوز محصولی نیست</div></div></div></div>
+        <div class="card"><div class="card-h"><h3 class="card-t">نظرات اخیر</h3></div><div class="card-b" id="recentCmt"><div class="empty" style="padding:20px"><div class="empty-i">💬</div><div class="empty-t">هنوز نظری نیست</div></div></div></div>
+      </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="pg" id="pg-prods" style="display:none">
+      <div class="pg-h"><h2 class="pg-h-t">مدیریت نرم‌افزارها</h2><button class="btn btn--p" onclick="addProd()">+ افزودن محصول</button></div>
+      <div class="fils" style="margin-bottom:16px"><button class="fil on" data-f="all" onclick="pFil(this,'all')">همه</button><button class="fil" data-f="paid" onclick="pFil(this,'paid')">پولی</button><button class="fil" data-f="free" onclick="pFil(this,'free')">رایگان</button><button class="fil" data-f="feat" onclick="pFil(this,'feat')">ویژه</button></div>
+      <div class="t-wrap" id="tw"><table class="t"><thead><tr><th>محصول</th><th>دسته</th><th>قیمت</th><th>نوع</th><th>وضعیت</th><th>⭐</th><th>💬</th><th>👍</th><th>تاریخ</th><th>عملیات</th></tr></thead><tbody id="tBody"></tbody></table></div>
+      <div class="empty" id="pEmpty" style="display:none"><div class="empty-i">📦</div><div class="empty-t">محصولی نیست</div></div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="pg" id="pg-cats" style="display:none">
+      <div class="pg-h"><h2 class="pg-h-t">دسته‌بندی‌ها</h2><button class="btn btn--p" onclick="addCat()">+ افزودن</button></div>
+      <div class="cat-g" id="catGrid"></div>
+      <div class="empty" id="cEmpty" style="display:none"><div class="empty-i">🏷️</div><div class="empty-t">دسته‌ای نیست</div></div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="pg" id="pg-notifs" style="display:none">
+      <div class="pg-h"><h2 class="pg-h-t">اعلان‌ها</h2><button class="btn btn--p" onclick="addNotif()">+ اعلان جدید</button></div>
+      <div class="t-wrap" id="notifWrap"><table class="t"><thead><tr><th>عنوان</th><th>متن</th><th>نوع</th><th>تاریخ</th><th>عملیات</th></tr></thead><tbody id="notifBody"></tbody></table></div>
+      <div class="empty" id="nEmpty" style="display:none"><div class="empty-i">🔔</div><div class="empty-t">اعلانی نیست</div></div>
+    </div>
+
+    <!-- BLOG -->
+    <div class="pg" id="pg-blog" style="display:none">
+      <div class="pg-h"><h2 class="pg-h-t">بلاگ</h2><button class="btn btn--p" onclick="addBlog()">+ مقاله جدید</button></div>
+      <div class="t-wrap" id="blogWrap"><table class="t"><thead><tr><th>عنوان</th><th>وضعیت</th><th>👍</th><th>💬</th><th>تاریخ</th><th>عملیات</th></tr></thead><tbody id="blogBody"></tbody></table></div>
+      <div class="empty" id="bEmpty" style="display:none"><div class="empty-i">📝</div><div class="empty-t">مقاله‌ای نیست</div></div>
+    </div>
+
+    <!-- USERS -->
+    <div class="pg" id="pg-users" style="display:none">
+      <div class="pg-h"><h2 class="pg-h-t">کاربران</h2></div>
+      <div class="t-wrap" id="userWrap"><table class="t"><thead><tr><th>کاربر</th><th>تلفن</th><th>ایمیل</th><th>ثبت‌نام</th><th>نظرات</th><th>لایک</th></tr></thead><tbody id="userBody"></tbody></table></div>
+      <div class="empty" id="uEmpty" style="display:none"><div class="empty-i">👥</div><div class="empty-t">کاربری نیست</div></div>
+    </div>
+
+    <!-- MARKET -->
+    <div class="pg" id="pg-market" style="display:none">
+      <div class="pg-h"><h2 class="pg-h-t">📈 بازار لحظه‌ای</h2></div>
+      <div class="set-c" style="max-width:800px">
+        <div class="set-t">📝 متن بازار را اینجا بچسبانید</div>
+        <p style="font-size:.82rem;color:var(--t2);margin-bottom:12px">متن شامل قیمت‌ها را از منبع مورد نظر کپی کنید و اینجا پیست کنید. نرم‌افزار به صورت خودکار بخش‌ها و قیمت‌ها را تشخیص می‌دهد.</p>
+        <div class="form-g"><textarea class="form-ta" id="marketText" rows="16" placeholder="🔸 بیت‌کوین: 67,027 دلار (-0.19%)
+📌 قیمت طلا:
+🥇 طلای ۱۸ عیار: 17,889,800 تومان (+2.28%)
+🗓 1405-01-16  ⏰ 17:34" style="font-size:.84rem;direction:rtl"></textarea></div>
+        <div style="display:flex;gap:8px"><button class="btn btn--p" onclick="saveMarket()">💾 ذخیره</button><button class="btn btn--s" onclick="previewMarket()">👁 پیش‌نمایش</button></div>
+        <div id="marketPreview" style="margin-top:14px;display:none"></div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="pg" id="pg-sets" style="display:none">
+      <div class="pg-h"><h2 class="pg-h-t">تنظیمات</h2></div>
+      <div class="set-g">
+        <div class="set-c"><div class="set-t">🌐 اطلاعات سایت</div>
+          <div class="form-g"><label class="form-l">نام سایت</label><input class="form-i" id="setName"></div>
+          <div class="form-g"><label class="form-l">توضیحات</label><textarea class="form-ta" id="setDesc"></textarea></div>
+          <button class="btn btn--p btn--sm" onclick="saveSetting(['site_name#setName','site_desc#setDesc'])">ذخیره</button>
+        </div>
+        <div class="set-c"><div class="set-t">💳 پرداخت</div>
+          <div class="form-g"><label class="form-l">شماره کارت</label><input class="form-i" id="setCard" dir="ltr"></div>
+          <div class="form-g"><label class="form-l">نام صاحب حساب</label><input class="form-i" id="setCardName"></div>
+          <button class="btn btn--p btn--sm" onclick="saveSetting(['card_number#setCard','card_name#setCardName'])">ذخیره</button>
+        </div>
+        <div class="set-c"><div class="set-t">📞 تماس</div>
+          <div class="form-g"><label class="form-l">تلفن</label><input class="form-i" id="setPhone" dir="ltr"></div>
+          <div class="form-g"><label class="form-l">ایمیل</label><input class="form-i" id="setEmail" dir="ltr"></div>
+          <div class="form-g"><label class="form-l">تلگرام</label><input class="form-i" id="setSupport" dir="ltr"></div>
+          <button class="btn btn--p btn--sm" onclick="saveSetting(['phone#setPhone','email#setEmail','support#setSupport'])">ذخیره</button>
+        </div>
+        <div class="set-c"><div class="set-t">🔒 تغییر رمز</div>
+          <div class="form-g"><label class="form-l">رمز فعلی</label><input type="password" class="form-i" id="setCurPass" autocomplete="off"></div>
+          <div class="form-g"><label class="form-l">رمز جدید</label><input type="password" class="form-i" id="setNewPass" autocomplete="off"></div>
+          <button class="btn btn--p btn--sm" onclick="changePass()">تغییر رمز</button>
+        </div>
+        <div class="set-c"><div class="set-t">💾 پشتیبان</div>
+          <p style="font-size:.85rem;color:var(--t2);margin-bottom:14px">خروجی JSON یا بازگردانی</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn--g btn--sm" onclick="exportDB()">خروجی</button>
+            <button class="btn btn--s btn--sm" onclick="document.getElementById('importFile').click()">بازگردانی</button>
+            <input type="file" id="importFile" accept=".json" style="display:none" onchange="importDB(event)">
+          </div>
+        </div>
+        <div class="set-c"><div class="set-t">⚠️ خطرناک</div>
+          <p style="font-size:.85rem;color:var(--t2);margin-bottom:14px">حذف تمام اطلاعات</p>
+          <button class="btn btn--d btn--sm" onclick="resetDB()">حذف همه چیز</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- MODALS -->
+<div class="m-ov" id="prodModal"><div class="modal"><div class="m-h"><h3 class="m-t" id="pModTitle">افزودن محصول</h3><button class="m-x" onclick="closeModal('prodModal')">&times;</button></div><div class="m-b">
+<input type="hidden" id="editId">
+<div class="form-g"><label class="form-l">نام *</label><input class="form-i" id="pName"></div>
+<div class="form-g"><label class="form-l">توضیحات</label><textarea class="form-ta" id="pDesc" rows="3"></textarea></div>
+<div class="form-g"><label class="form-l">آیکون</label><div class="emoji-row" id="emojiRow"></div><input class="form-i" id="pIcon" placeholder="ایموجی دلخواه" maxlength="4" style="margin-top:8px"></div>
+<div class="form-g"><label class="form-l">لینک تصویر</label><input class="form-i" id="pImage" dir="ltr"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div class="form-g"><label class="form-l">دسته‌بندی</label><select class="form-sl" id="pCat"></select></div>
+<div class="form-g"><label class="form-l">نوع</label><select class="form-sl" id="pType"><option value="paid">پولی</option><option value="free">رایگان</option></select></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div class="form-g"><label class="form-l">قیمت (تومان)</label><input class="form-i" id="pPrice" dir="ltr" style="text-align:left"><div style="font-size:.72rem;color:var(--blue-l);margin-top:3px" id="priceHint"></div></div>
+<div class="form-g"><label class="form-l">امتیاز</label><select class="form-sl" id="pRate"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div class="form-g"><label class="form-l">نسخه</label><input class="form-i" id="pVer" dir="ltr"></div>
+<div class="form-g"><label class="form-l">وضعیت</label><select class="form-sl" id="pStatus"><option value="active">فعال</option><option value="inactive">غیرفعال</option></select></div>
+</div>
+<div class="form-g"><label class="form-cb"><input type="checkbox" id="pFeat"> ⭐ ویژه</label></div>
+</div><div class="m-f"><button class="btn btn--s" onclick="closeModal('prodModal')">انصراف</button><button class="btn btn--p" onclick="saveProd()">ذخیره</button></div></div></div>
+
+<div class="m-ov" id="catModal"><div class="modal" style="max-width:380px"><div class="m-h"><h3 class="m-t" id="catModTitle">دسته‌بندی</h3><button class="m-x" onclick="closeModal('catModal')">&times;</button></div><div class="m-b"><input type="hidden" id="catEditId"><div class="form-g"><label class="form-l">نام *</label><input class="form-i" id="cName"></div><div class="form-g"><label class="form-l">آیکون</label><input class="form-i" id="cIcon" maxlength="4"></div></div><div class="m-f"><button class="btn btn--s" onclick="closeModal('catModal')">انصراف</button><button class="btn btn--p" onclick="saveCat()">ذخیره</button></div></div></div>
+
+<div class="m-ov" id="notifModal"><div class="modal" style="max-width:440px"><div class="m-h"><h3 class="m-t" id="notifModTitle">اعلان</h3><button class="m-x" onclick="closeModal('notifModal')">&times;</button></div><div class="m-b"><input type="hidden" id="notifEditId"><div class="form-g"><label class="form-l">عنوان *</label><input class="form-i" id="nTitle"></div><div class="form-g"><label class="form-l">متن</label><textarea class="form-ta" id="nText" rows="2"></textarea></div><div class="form-g"><label class="form-l">نوع</label><select class="form-sl" id="nType"><option value="info">اطلاع‌رسانی</option><option value="product">محصول جدید</option><option value="offer">تخفیف</option><option value="update">بروزرسانی</option></select></div><div class="form-g"><label class="form-l">لینک</label><input class="form-i" id="nLink" dir="ltr"></div></div><div class="m-f"><button class="btn btn--s" onclick="closeModal('notifModal')">انصراف</button><button class="btn btn--p" onclick="saveNotif()">ذخیره</button></div></div></div>
+
+<div class="m-ov" id="blogModal"><div class="modal" style="max-width:600px"><div class="m-h"><h3 class="m-t" id="blogModTitle">مقاله</h3><button class="m-x" onclick="closeModal('blogModal')">&times;</button></div><div class="m-b"><input type="hidden" id="blogEditId"><div class="form-g"><label class="form-l">عنوان *</label><input class="form-i" id="bTitle"></div><div class="form-g"><label class="form-l">خلاصه</label><input class="form-i" id="bSummary"></div><div class="form-g"><label class="form-l">متن کامل</label><textarea class="form-ta" id="bContent" rows="10"></textarea></div><div class="form-g"><label class="form-l">وضعیت</label><select class="form-sl" id="bStatus"><option value="draft">پیش‌نویس</option><option value="published">منتشر شده</option></select></div></div><div class="m-f"><button class="btn btn--s" onclick="closeModal('blogModal')">انصراف</button><button class="btn btn--p" onclick="saveBlog()">ذخیره</button></div></div></div>
+
+<script>
+/* ═══════════ UTILS ═══════════ */
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const fmt=n=>{const v=Number(n);return isNaN(v)?'0':v.toLocaleString('en-US')};
+const strip=s=>String(s).replace(/[^\d]/g,'');
+const esc=s=>{const d=document.createElement('div');d.textContent=s||'';return d.innerHTML};
+const stars=r=>{r=Math.round(Math.max(0,Math.min(5,+r||0)));return'★'.repeat(r)+'☆'.repeat(5-r)};
+function toggleTheme(){const n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('ba_t',n)}
+function toast(m,t='ok'){let w=document.getElementById('_tw');if(!w){w=document.createElement('div');w.id='_tw';w.className='tw';document.body.appendChild(w)}const el=document.createElement('div');el.className='tst tst--'+t;el.textContent=m;w.appendChild(el);setTimeout(()=>el.remove(),3200)}
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function toJalali(gy,gm,gd){var g=[0,31,59,90,120,151,181,212,243,273,304,334];var gy2=gm>2?gy+1:gy;var days=355666+365*gy+parseInt((gy2+3)/4)-parseInt((gy2+99)/100)+parseInt((gy2+399)/400)+gd+g[gm-1];var jy=-1595+33*parseInt(days/12053);days%=12053;jy+=4*parseInt(days/1461);days%=1461;if(days>365){jy+=parseInt((days-1)/365);days=(days-1)%365}var jm,jd;if(days<186){jm=1+parseInt(days/31);jd=1+days%31}else{jm=7+parseInt((days-186)/30);jd=1+(days-186)%30}return{jy,jm,jd}}
+const FM=['','فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+function jalali(d){if(!d)return'—';const dt=new Date(d);const j=toJalali(dt.getFullYear(),dt.getMonth()+1,dt.getDate());return j.jd+' '+FM[j.jm]+' '+j.jy}
+const EMOJIS=['📱','💻','🎮','🛡️','🔧','📊','🎬','🎵','📸','✏️','🗜️','🧮','📁','🎨','🔐','🌐','🪞','🏦','🏠','🧮','⚡','🔑','📐','📋','🖥️','⌚','🎧','🖨️','📀','💡','🔋','📡'];
+
+/* ═══════════ APP ═══════════ */
+let allP=[],allC=[],allN=[],allB=[],allU=[],cm={},pF='all';
+
+(async()=>{
+  try{
+    document.documentElement.setAttribute('data-theme',localStorage.getItem('ba_t')||'dark');
+    await DB.init();
+    await DB.seed();
+    if(sessionStorage.getItem('ba_adm'))showAdmin();
+    document.getElementById('emojiRow').innerHTML=EMOJIS.map(e=>'<span class="emoji-btn" data-e="'+e+'">'+e+'</span>').join('');
+    document.querySelectorAll('.emoji-btn').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.emoji-btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('pIcon').value=b.dataset.e})});
+  }catch(e){console.error(e)}
+})();
+
+/* LOGIN */
+document.getElementById('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const err=document.getElementById('loginErr'),btn=document.getElementById('loginBtn');
+  err.style.display='none';
+  const pass=document.getElementById('loginPass').value;
+  if(!pass){err.style.display='block';return}
+  btn.disabled=true;btn.textContent='بررسی...';
+  try{
+    if(pass===(await DB.setting('admin_pass'))){sessionStorage.setItem('ba_adm','1');showAdmin();toast('خوش آمدید!')}
+    else{err.style.display='block'}
+  }catch(e){toast('خطا','err')}
+  finally{btn.disabled=false;btn.textContent='ورود'}
+});
+
+function logout(){sessionStorage.removeItem('ba_adm');document.getElementById('adminPanel').classList.remove('show');document.getElementById('loginPage').style.display='flex';document.getElementById('loginPass').value='';toast('خارج شدید','info')}
+
+async function showAdmin(){document.getElementById('loginPage').style.display='none';document.getElementById('adminPanel').classList.add('show');await refresh()}
+
+async function refresh(){
+  allC=await DB.getAll('categories');allP=await DB.getAll('products');allN=await DB.getAll('notifications');allB=await DB.getAll('blog');allU=await DB.getAll('users');
+  cm={};allC.forEach(c=>cm[c.id]=c);
+  document.getElementById('prodCnt').textContent=allP.length;
+  document.getElementById('notifCnt').textContent=allN.length;
+  document.getElementById('userCnt').textContent=allU.length;
+  loadDash();loadProds();loadCats();loadNotifs();loadBlog();loadUsers();loadSets();loadMarket();
+}
+
+/* NAV */
+const titles={dash:'داشبورد',prods:'نرم‌افزارها',cats:'دسته‌بندی‌ها',notifs:'اعلان‌ها',blog:'بلاگ',users:'کاربران',market:'بازار لحظه‌ای',sets:'تنظیمات'};
+function goTo(p){document.querySelectorAll('.pg').forEach(el=>el.style.display='none');document.getElementById('pg-'+p).style.display='block';document.querySelectorAll('.sb-link').forEach(l=>l.classList.remove('on'));document.querySelector('.sb-link[data-p="'+p+'"]').classList.add('on');document.getElementById('pageTitle').textContent=titles[p];document.getElementById('sidebar').classList.remove('open');document.getElementById('sbOv').classList.remove('open')}
+document.getElementById('sbOv').addEventListener('click',()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('sbOv').classList.remove('open')});
+
+/* DASHBOARD */
+function loadDash(){
+  document.getElementById('sTotal').textContent=allP.length;
+  document.getElementById('sFree').textContent=allP.filter(p=>p.type==='free').length;
+  document.getElementById('sPaid').textContent=allP.filter(p=>p.type==='paid').length;
+  document.getElementById('sUsers').textContent=allU.length;
+  const recent=[...allP].sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0)).slice(0,5);
+  const el=document.getElementById('recentList');
+  el.innerHTML=recent.length?recent.map(p=>'<div class="top-item"><span style="font-size:1.2rem">'+(p.icon||'📦')+'</span><div style="flex:1"><div class="top-n">'+esc(p.name)+'</div><div class="top-p">'+jalali(p.createdAt)+'</div></div><span class="badge badge--'+p.type+'">'+(p.type==='free'?'رایگان':'پولی')+'</span></div>').join(''):'<div class="empty" style="padding:20px"><div class="empty-i">📦</div><div class="empty-t">هنوز محصولی نیست</div></div>';
+  const cmts=[].concat(...allP.map(p=>(p.commentsList||[]).map(c=>({...c,productName:p.name})))).sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,5);
+  const cl=document.getElementById('recentCmt');
+  cl.innerHTML=cmts.length?cmts.map(c=>'<div class="top-item"><span>💬</span><div style="flex:1"><div class="top-n">'+esc(c.text).slice(0,40)+'</div><div class="top-p">روی '+esc(c.productName)+' — '+jalali(c.date)+'</div></div></div>').join(''):'<div class="empty" style="padding:20px"><div class="empty-i">💬</div><div class="empty-t">هنوز نظری نیست</div></div>';
+}
+
+/* PRODUCTS */
+function pFil(el,f){document.querySelectorAll('#pg-prods .fil').forEach(x=>x.classList.remove('on'));el.classList.add('on');pF=f;loadProds()}
+
+function loadProds(){
+  let list=allP;if(pF==='paid')list=list.filter(p=>p.type==='paid');if(pF==='free')list=list.filter(p=>p.type==='free');if(pF==='feat')list=list.filter(p=>p.featured);
+  const tb=document.getElementById('tBody'),w=document.getElementById('tw'),e=document.getElementById('pEmpty');
+  if(!list.length){w.style.display='none';e.style.display='block';return}
+  w.style.display='block';e.style.display='none';
+  tb.innerHTML=list.map(p=>'<tr><td><div class="td-p"><span class="td-ico">'+(p.icon||'📦')+'</span><div><b>'+esc(p.name)+'</b>'+(p.version?'<br><small style="color:var(--t3)">v'+esc(p.version)+'</small>':'')+'</div></div></td><td>'+esc((cm[p.category]||{}).name||'—')+'</td><td class="td-price">'+(p.type==='free'?'رایگان':fmt(p.price)+' ت')+'</td><td><span class="badge badge--'+p.type+'">'+(p.type==='free'?'رایگان':'پولی')+'</span>'+(p.featured?' <span class="badge badge--feat">ویژه</span>':'')+'</td><td><span class="badge badge--'+p.status+'">'+(p.status==='active'?'فعال':'غیرفعال')+'</span></td><td style="color:var(--yellow)">'+stars(p.rating)+'</td><td style="color:var(--blue-l)">'+(p.commentsList||[]).length+'</td><td style="color:var(--green)">'+(p.likes||0)+'</td><td class="td-date">'+jalali(p.createdAt)+'</td><td><div class="td-act"><button class="btn btn--s btn--sm" onclick="editProd(\''+p.id+'\')">ویرایش</button><button class="btn btn--d btn--sm" onclick="delProd(\''+p.id+'\')">حذف</button></div></td></tr>').join('');
+}
+
+function fillCatSel(){document.getElementById('pCat').innerHTML='<option value="">انتخاب</option>'+allC.map(c=>'<option value="'+c.id+'">'+(c.icon||'')+' '+c.name+'</option>').join('')}
+
+function addProd(){
+  document.getElementById('pModTitle').textContent='افزودن محصول';
+  document.getElementById('editId').value='';
+  ['pName','pDesc','pPrice','pVer','pImage','pIcon'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('pType').value='paid';document.getElementById('pRate').value='5';document.getElementById('pStatus').value='active';document.getElementById('pFeat').checked=false;
+  document.getElementById('pPrice').disabled=false;document.getElementById('priceHint').textContent='';
+  document.querySelectorAll('.emoji-btn').forEach(x=>x.classList.remove('on'));
+  fillCatSel();openModal('prodModal');
+}
+
+document.getElementById('pPrice').addEventListener('input',function(){let v=strip(this.value);if(v){this.value=Number(v).toLocaleString('en-US');document.getElementById('priceHint').textContent=fmt(v)+' تومان'}else{this.value='';document.getElementById('priceHint').textContent=''}});
+document.getElementById('pType').addEventListener('change',e=>{document.getElementById('pPrice').disabled=e.target.value==='free';if(e.target.value==='free'){document.getElementById('pPrice').value='0';document.getElementById('priceHint').textContent=''}});
+
+async function saveProd(){
+  const name=document.getElementById('pName').value.trim();if(!name){toast('نام الزامی','err');return}
+  const type=document.getElementById('pType').value;
+  const isEdit=!!document.getElementById('editId').value;
+  const existing=isEdit?allP.find(p=>p.id===document.getElementById('editId').value):null;
+  const data={id:document.getElementById('editId').value||uid(),name,description:document.getElementById('pDesc').value.trim(),icon:document.getElementById('pIcon').value.trim()||'📦',image:document.getElementById('pImage').value.trim(),category:document.getElementById('pCat').value,type,price:type==='free'?0:Number(strip(document.getElementById('pPrice').value)),rating:Number(document.getElementById('pRate').value),version:document.getElementById('pVer').value.trim(),status:document.getElementById('pStatus').value,featured:document.getElementById('pFeat').checked,likes:existing?existing.likes||0:0,dislikes:existing?existing.dislikes||0:0,commentsList:existing?existing.commentsList||[]:[],updatedAt:new Date().toISOString()};
+  if(!isEdit)data.createdAt=data.updatedAt;
+  await DB.put('products',data);closeModal('prodModal');toast(isEdit?'ویرایش شد':'اضافه شد');await refresh();
+}
+
+function editProd(id){
+  const p=allP.find(x=>x.id===id);if(!p)return;
+  document.getElementById('pModTitle').textContent='ویرایش محصول';
+  document.getElementById('editId').value=id;
+  document.getElementById('pName').value=p.name;document.getElementById('pDesc').value=p.description||'';
+  document.getElementById('pIcon').value=p.icon||'';document.getElementById('pImage').value=p.image||'';
+  document.getElementById('pPrice').value=p.price?fmt(p.price):'';document.getElementById('pVer').value=p.version||'';
+  document.getElementById('pType').value=p.type;document.getElementById('pRate').value=p.rating||5;
+  document.getElementById('pStatus').value=p.status||'active';document.getElementById('pFeat').checked=!!p.featured;
+  document.getElementById('pPrice').disabled=p.type==='free';
+  document.getElementById('priceHint').textContent=p.price?fmt(p.price)+' تومان':'';
+  document.querySelectorAll('.emoji-btn').forEach(b=>{b.classList.toggle('on',b.dataset.e===p.icon)});
+  fillCatSel();document.getElementById('pCat').value=p.category||'';openModal('prodModal');
+}
+
+async function delProd(id){if(!confirm('حذف شود؟'))return;await DB.del('products',id);toast('حذف شد','info');await refresh()}
+
+/* CATEGORIES */
+function loadCats(){
+  const g=document.getElementById('catGrid'),e=document.getElementById('cEmpty');
+  if(!allC.length){g.style.display='none';e.style.display='block';return}
+  g.style.display='grid';e.style.display='none';
+  g.innerHTML=allC.map(c=>{const n=allP.filter(p=>p.category===c.id).length;return'<div class="cat-c"><div class="cat-ci">'+(c.icon||'📁')+'</div><div class="cat-cn">'+esc(c.name)+'</div><div class="cat-cc">'+n+' محصول</div><div style="display:flex;justify-content:center;gap:6px"><button class="btn btn--s btn--sm" onclick="editCat(\''+c.id+'\')">ویرایش</button><button class="btn btn--d btn--sm" onclick="delCat(\''+c.id+'\')">حذف</button></div></div>'}).join('');
+}
+
+function addCat(){document.getElementById('catModTitle').textContent='افزودن';document.getElementById('catEditId').value='';document.getElementById('cName').value='';document.getElementById('cIcon').value='';openModal('catModal')}
+
+async function saveCat(){
+  const n=document.getElementById('cName').value.trim();if(!n){toast('نام الزامی','err');return}
+  const eid=document.getElementById('catEditId').value;
+  await DB.put('categories',{id:eid||'cat-'+uid(),name:n,icon:document.getElementById('cIcon').value.trim()||'📁'});
+  closeModal('catModal');toast(eid?'ویرایش شد':'اضافه شد');await refresh();
+}
+
+function editCat(id){const c=allC.find(x=>x.id===id);if(!c)return;document.getElementById('catModTitle').textContent='ویرایش';document.getElementById('catEditId').value=id;document.getElementById('cName').value=c.name;document.getElementById('cIcon').value=c.icon||'';openModal('catModal')}
+async function delCat(id){if(!confirm('حذف شود؟'))return;await DB.del('categories',id);toast('حذف شد','info');await refresh()}
+
+/* NOTIFICATIONS */
+function loadNotifs(){
+  const tb=document.getElementById('notifBody'),w=document.getElementById('notifWrap'),e=document.getElementById('nEmpty');
+  if(!allN.length){w.style.display='none';e.style.display='block';return}w.style.display='block';e.style.display='none';
+  const types={info:'اطلاع‌رسانی',product:'محصول',offer:'تخفیف',update:'بروزرسانی'};
+  tb.innerHTML=allN.map(n=>'<tr><td><b>'+esc(n.title)+'</b></td><td>'+esc(n.text||'').slice(0,50)+'</td><td>'+(types[n.type]||n.type)+'</td><td class="td-date">'+jalali(n.createdAt)+'</td><td><div class="td-act"><button class="btn btn--s btn--sm" onclick="editNotif(\''+n.id+'\')">ویرایش</button><button class="btn btn--d btn--sm" onclick="delNotif(\''+n.id+'\')">حذف</button></div></td></tr>').join('');
+}
+
+function addNotif(){document.getElementById('notifModTitle').textContent='اعلان جدید';document.getElementById('notifEditId').value='';document.getElementById('nTitle').value='';document.getElementById('nText').value='';document.getElementById('nType').value='info';document.getElementById('nLink').value='';openModal('notifModal')}
+
+async function saveNotif(){
+  const title=document.getElementById('nTitle').value.trim();if(!title){toast('عنوان الزامی','err');return}
+  const eid=document.getElementById('notifEditId').value;
+  await DB.put('notifications',{id:eid||'notif-'+uid(),title,text:document.getElementById('nText').value.trim(),type:document.getElementById('nType').value,link:document.getElementById('nLink').value.trim(),createdAt:new Date().toISOString()});
+  closeModal('notifModal');toast(eid?'ویرایش شد':'اضافه شد');await refresh();
+}
+
+function editNotif(id){const n=allN.find(x=>x.id===id);if(!n)return;document.getElementById('notifModTitle').textContent='ویرایش';document.getElementById('notifEditId').value=id;document.getElementById('nTitle').value=n.title;document.getElementById('nText').value=n.text||'';document.getElementById('nType').value=n.type||'info';document.getElementById('nLink').value=n.link||'';openModal('notifModal')}
+async function delNotif(id){if(!confirm('حذف شود؟'))return;await DB.del('notifications',id);toast('حذف شد','info');await refresh()}
+
+/* BLOG */
+function loadBlog(){
+  const tb=document.getElementById('blogBody'),w=document.getElementById('blogWrap'),e=document.getElementById('bEmpty');
+  if(!allB.length){w.style.display='none';e.style.display='block';return}w.style.display='block';e.style.display='none';
+  tb.innerHTML=allB.map(b=>'<tr><td><b>'+esc(b.title)+'</b></td><td><span class="badge badge--'+(b.status==='published'?'active':'inactive')+'">'+(b.status==='published'?'منتشر':'پیش‌نویس')+'</span></td><td style="color:var(--green)">'+(b.likes||0)+'</td><td style="color:var(--blue-l)">'+(b.commentsList||[]).length+'</td><td class="td-date">'+jalali(b.createdAt)+'</td><td><div class="td-act"><button class="btn btn--s btn--sm" onclick="editBlog(\''+b.id+'\')">ویرایش</button><button class="btn btn--d btn--sm" onclick="delBlog(\''+b.id+'\')">حذف</button></div></td></tr>').join('');
+}
+
+function addBlog(){document.getElementById('blogModTitle').textContent='مقاله جدید';document.getElementById('blogEditId').value='';document.getElementById('bTitle').value='';document.getElementById('bSummary').value='';document.getElementById('bContent').value='';document.getElementById('bStatus').value='draft';openModal('blogModal')}
+
+async function saveBlog(){
+  const title=document.getElementById('bTitle').value.trim();if(!title){toast('عنوان الزامی','err');return}
+  const eid=document.getElementById('blogEditId').value;
+  const existing=eid?allB.find(b=>b.id===eid):null;
+  const data={id:eid||'blog-'+uid(),title,summary:document.getElementById('bSummary').value.trim(),content:document.getElementById('bContent').value.trim(),status:document.getElementById('bStatus').value,likes:existing?existing.likes||0:0,commentsList:existing?existing.commentsList||[]:[],createdAt:new Date().toISOString()};
+  await DB.put('blog',data);closeModal('blogModal');toast(eid?'ویرایش شد':'اضافه شد');await refresh();
+}
+
+function editBlog(id){const b=allB.find(x=>x.id===id);if(!b)return;document.getElementById('blogModTitle').textContent='ویرایش';document.getElementById('blogEditId').value=id;document.getElementById('bTitle').value=b.title;document.getElementById('bSummary').value=b.summary||'';document.getElementById('bContent').value=b.content||'';document.getElementById('bStatus').value=b.status||'draft';openModal('blogModal')}
+async function delBlog(id){if(!confirm('حذف شود؟'))return;await DB.del('blog',id);toast('حذف شد','info');await refresh()}
+
+/* USERS */
+function loadUsers(){
+  const tb=document.getElementById('userBody'),w=document.getElementById('userWrap'),e=document.getElementById('uEmpty');
+  if(!allU.length){w.style.display='none';e.style.display='block';return}w.style.display='block';e.style.display='none';
+  tb.innerHTML=allU.map(u=>'<tr><td><b>'+esc(u.name||'کاربر')+'</b></td><td dir="ltr">'+esc(u.phone||'—')+'</td><td dir="ltr">'+esc(u.email||'—')+'</td><td class="td-date">'+jalali(u.createdAt)+'</td><td style="color:var(--blue-l)">'+(u.commentCount||0)+'</td><td style="color:var(--green)">'+(u.likeCount||0)+'</td></tr>').join('');
+}
+
+/* MARKET */
+function loadMarket(){(async()=>{const t=await DB.setting('market_text');if(t)document.getElementById('marketText').value=t})()}
+async function saveMarket(){await DB.setSetting('market_text',document.getElementById('marketText').value.trim());toast('بازار ذخیره شد')}
+
+function previewMarket(){
+  const text=document.getElementById('marketText').value.trim();
+  const el=document.getElementById('marketPreview');
+  if(!text){el.style.display='none';return}
+  el.style.display='block';
+  el.innerHTML=parseMarket(text);
+}
+
+function parseMarket(text){
+  if(!text)return'';
+  const lines=text.split('\n').filter(l=>l.trim());
+  let html='<div style="background:var(--bg4);border-radius:var(--r);padding:14px;border:1px solid var(--bd);max-height:500px;overflow-y:auto">';
+  let inSection=false;
+  for(const line of lines){
+    const trimmed=line.trim();
+    if(!trimmed)continue;
+    if(trimmed.startsWith('📌')){
+      if(inSection)html+='</div>';
+      html+='<div style="margin-top:12px"><div style="font-size:.88rem;font-weight:700;color:var(--yellow-w);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--bd)">'+esc(trimmed.replace('📌','').trim())+'</div>';
+      inSection=true;
+      continue;
+    }
+    if(trimmed.startsWith('🗓')){
+      html+='<div style="text-align:center;font-size:.78rem;color:var(--t3);margin-top:12px;padding-top:8px;border-top:1px solid var(--bd)">'+esc(trimmed)+'</div>';
+      continue;
+    }
+    if(trimmed.includes(':')){
+      const parts=trimmed.split(':');
+      const name=parts[0].replace(/[🔸🥇🥈💰🔴🟢⚪️🇺🇸🇪🇺🇬🇧🇦🇪]/g,'').trim();
+      const value=parts.slice(1).join(':').trim();
+      let color='var(--t1)';
+      if(trimmed.includes('🟢'))color='var(--green)';
+      else if(trimmed.includes('🔴'))color='var(--red)';
+      else if(trimmed.includes('+'))color='var(--green)';
+      else if(trimmed.includes('-')&&!trimmed.includes('---'))color='var(--red)';
+      const icon=trimmed.match(/^([\u{1F100}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE00}-\u{FEFF}\u{1F900}-\u{1F9FF}\u{200D}\u{20E3}\u{E0020}-\u{E007F}\u{2702}-\u{27B0}\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F1E0}-\u{1F1FF}🔸🥇🥈💰🔴🟢⚪️🇺🇸🇪🇺🇬🇧🇦🇪]+)/u);
+      const ico=icon?icon[0]:'📊';
+      html+='<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--bd);font-size:.82rem"><span style="color:var(--t2)">'+ico+' '+esc(name)+'</span><span style="font-weight:700;color:'+color+';direction:ltr">'+esc(value)+'</span></div>';
+      continue;
+    }
+    html+='<div style="font-size:.82rem;color:var(--t2);padding:4px 0">'+esc(trimmed)+'</div>';
+  }
+  if(inSection)html+='</div>';
+  html+='</div>';
+  return html;
+}
+
+/* SETTINGS */
+async function loadSets(){
+  document.getElementById('setName').value=await DB.setting('site_name')||'';
+  document.getElementById('setDesc').value=await DB.setting('site_desc')||'';
+  document.getElementById('setCard').value=await DB.setting('card_number')||'';
+  document.getElementById('setCardName').value=await DB.setting('card_name')||'';
+  document.getElementById('setPhone').value=await DB.setting('phone')||'';
+  document.getElementById('setEmail').value=await DB.setting('email')||'';
+  document.getElementById('setSupport').value=await DB.setting('support')||'';
+}
+
+async function saveSetting(pairs){
+  for(const pair of pairs){
+    const[key,elId]=pair.split('#');
+    await DB.setSetting(key,document.getElementById(elId).value.trim());
+  }
+  toast('ذخیره شد');
+}
+
+async function changePass(){
+  const cur=document.getElementById('setCurPass').value,nw=document.getElementById('setNewPass').value;
+  if(cur!==(await DB.setting('admin_pass'))){toast('رمز فعلی اشتباه','err');return}
+  if(nw.length<6){toast('حداقل ۶ کاراکتر','err');return}
+  await DB.setSetting('admin_pass',nw);document.getElementById('setCurPass').value='';document.getElementById('setNewPass').value='';toast('رمز عوض شد');
+}
+
+async function exportDB(){
+  const d={products:allP,categories:allC,notifications:allN,blog:allB,users:allU};
+  const b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bestapp-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();toast('دانلود شد');
+}
+
+async function importDB(e){
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const d=JSON.parse(await f.text());
+    if(d.products)for(const p of d.products)await DB.put('products',p);
+    if(d.categories)for(const c of d.categories)await DB.put('categories',c);
+    if(d.notifications)for(const n of d.notifications)await DB.put('notifications',n);
+    if(d.blog)for(const b of d.blog)await DB.put('blog',b);
+    if(d.users)for(const u of d.users)await DB.put('users',u);
+    toast('بازگردانی شد');await refresh();
+  }catch(err){toast('فایل نامعتبر','err')}
+  e.target.value='';
+}
+
+async function resetDB(){
+  if(!confirm('تمام اطلاعات حذف شود؟'))return;
+  for(const s of['products','categories','settings','notifications','blog','users'])await DB.clear(s);
+  await DB.seed();toast('بازنشانی شد','info');await refresh();
+}
+
+document.querySelectorAll('.m-ov').forEach(ov=>{ov.addEventListener('click',e=>{if(e.target===ov)ov.classList.remove('open')})});
+</script>
+</body>
+</html>

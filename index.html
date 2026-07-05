@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Best App — خانه</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-manager.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="index.html" class="topbar__logo">
+        <div class="topbar__logo-icon">B</div>
+        <span>Best App</span>
+      </a>
+      <div class="topbar__center">
+        <span id="clock"></span>
+        <span class="sep">|</span>
+        <span id="dateStr"></span>
+      </div>
+      <div class="topbar__right">
+        <nav class="topbar__nav">
+          <a href="index.html" class="active">خانه</a>
+          <a href="shop.html">فروشگاه</a>
+        </nav>
+        <div class="theme-toggle" onclick="toggleTheme()"></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero__orbs">
+      <div class="hero__orb hero__orb--1"></div>
+      <div class="hero__orb hero__orb--2"></div>
+    </div>
+    <div class="hero__content">
+      <div class="hero__badge">
+        <span style="width:6px;height:6px;background:var(--blue);border-radius:50%;display:inline-block;animation:pulse 2s infinite"></span>
+        <span id="heroProductCount">—</span> نرم‌افزار منتشر شده
+      </div>
+      <h1 class="hero__title">
+        نرم‌افزارهای <span class="blue">حرفه‌ای</span><br>
+        برای <span class="yellow">زندگی دیجیتال</span>
+      </h1>
+      <p class="hero__sub">
+        مجموعه‌ای از بهترین نرم‌افزارها با کیفیت بالا، پشتیبانی کامل و به‌روزرسانی‌های منظم
+      </p>
+      <div class="hero__cta">
+        <a href="shop.html" class="btn btn--primary">مشاهده فروشگاه</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="container">
+      <h2 class="features__title reveal">چرا Best App؟</h2>
+      <p class="features__sub reveal">مزایایی که ما را متمایز می‌کند</p>
+      <div class="features__grid">
+        <div class="feat-card reveal">
+          <div class="feat-card__icon feat-card__icon--b">⚡</div>
+          <h4 class="feat-card__title">عملکرد بالا</h4>
+          <p class="feat-card__text">بهینه‌سازی شده برای سرعت و کمترین مصرف منابع</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-card__icon feat-card__icon--y">🛡️</div>
+          <h4 class="feat-card__title">امنیت تضمینی</h4>
+          <p class="feat-card__text">رمزگذاری پیشرفته و محافظت چندلایه</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-card__icon feat-card__icon--b">🎨</div>
+          <h4 class="feat-card__title">طراحی مدرن</h4>
+          <p class="feat-card__text">رابط کاربری زیبا با حالت تاریک و روشن</p>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-card__icon feat-card__icon--y">🔄</div>
+          <h4 class="feat-card__title">به‌روزرسانی رایگان</h4>
+          <p class="feat-card__text">آپدیت‌های مداوم و پشتیبانی فعال</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-sec">
+    <div class="container">
+      <h2>آماده شروع هستید؟</h2>
+      <p>همین الان نرم‌افزارهای مورد نیاز خود را کشف کنید</p>
+      <div class="btns">
+        <a href="shop.html" class="btn btn--primary">رفتن به فروشگاه</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand"><strong>Best App</strong><p>فروشگاه تخصصی نرم‌افزار</p></div>
+      <div class="footer__links">
+        <a href="index.html">خانه</a>
+        <a href="shop.html">فروشگاه</a>
+      </div>
+      <div class="footer__copy">© ۱۴۰۴ Best App</div>
+    </div>
+  </footer>
+
+  <script>
+    document.documentElement.setAttribute('data-theme', localStorage.getItem('ba_t') || 'dark');
+
+    function startClock() {
+      var el = document.getElementById('clock');
+      var dateEl = document.getElementById('dateStr');
+      if (!el) return;
+      function tick() {
+        var now = new Date();
+        el.textContent = String(now.getHours()).padStart(2, '0') + ':' +
+          String(now.getMinutes()).padStart(2, '0') + ':' +
+          String(now.getSeconds()).padStart(2, '0');
+      }
+      if (dateEl) {
+        try {
+          dateEl.textContent = new Intl.DateTimeFormat('fa-IR', {
+            year: 'numeric', month: 'long', day: 'numeric'
+          }).format(new Date());
+        } catch (e) { dateEl.textContent = ''; }
+      }
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    startClock();
+
+    (async () => {
+      await DB.init();
+      await DB.seed();
+      var products = await DB.getAll('products');
+      var activeCount = products.filter(function(p) { return p.status === 'active'; }).length;
+      document.getElementById('heroProductCount').textContent = activeCount.toLocaleString('fa-IR');
+    })();
+
+    var ro = new IntersectionObserver(function(entries) {
+      entries.forEach(function(x) {
+        if (x.isIntersecting) {
+          x.target.classList.add('show');
+          ro.unobserve(x.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(function(el) { ro.observe(el); });
+  </script>
+</body>
+</html>
